@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>F4F Esports | Dominate Every Arena</title>
+<meta name="description" content="F4F Esports — competitive rosters across Free Fire, Clash of Clans, PUBG Mobile, Brawl Stars and eFootball." />
+<link rel="stylesheet" href="/previews/f4f/tailwind.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="icon" type="image/png" href="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap');
+
+  :root{
+    --red:#ff0a2b;
+    --red-soft:#ff3355;
+    --silver:#cfd2d6;
+    --silver-dark:#7e8389;
+    --bg:#050507;
+    --bg-2:#0b0b10;
+  }
+
+  *{ scroll-behavior:smooth; }
+  html,body{ background:var(--bg); color:#e8e8ec; overflow-x:hidden; }
+  body{ font-family:'Inter',system-ui,sans-serif; }
+  .font-orbitron{ font-family:'Orbitron',sans-serif; letter-spacing:.02em; }
+
+  /* ------- Background grid + glow ------- */
+  .bg-grid{
+    position:fixed; inset:0; z-index:-2;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    animation: gridMove 30s linear infinite;
+  }
+  @keyframes gridMove{
+    from{ background-position: 0 0, 0 0; }
+    to  { background-position: 60px 60px, 60px 60px; }
+  }
+  .bg-glow{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(600px circle at 15% 20%, rgba(255,10,43,.18), transparent 60%),
+      radial-gradient(700px circle at 85% 70%, rgba(255,10,43,.12), transparent 60%);
+  }
+  .watermark{
+    position:fixed; opacity:.025; pointer-events:none; z-index:-1;
+    filter: drop-shadow(0 0 30px #ff0a2b);
+  }
+
+  /* ------- Typography ------- */
+  .neon-text{
+    color:#fff;
+    text-shadow:
+      0 0 6px rgba(255,10,43,.6),
+      0 0 18px rgba(255,10,43,.45),
+      0 0 38px rgba(255,10,43,.25);
+  }
+  .silver-text{
+    background: linear-gradient(180deg, #ffffff 0%, #cfd2d6 45%, #6a6e74 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .section-title::after{
+    content:""; display:block; width:80px; height:3px; margin-top:14px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    border-radius:3px;
+  }
+
+  /* ------- Buttons ------- */
+  .btn{
+    position:relative; display:inline-flex; align-items:center; gap:.55rem;
+    padding:.85rem 1.5rem; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; font-size:.82rem; border-radius:6px;
+    transition: all .35s cubic-bezier(.2,.8,.2,1);
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, #ff0a2b, #b00018);
+    color:#fff; box-shadow: 0 8px 24px -8px rgba(255,10,43,.6);
+  }
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -8px rgba(255,10,43,.85), 0 0 0 1px rgba(255,255,255,.08) inset;
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,.03); color:#fff;
+    border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover{
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red), 0 10px 30px -10px rgba(255,10,43,.5);
+    color:#fff;
+  }
+
+  /* ------- Navbar ------- */
+  .nav{
+    position:fixed; inset:0 0 auto 0; z-index:50;
+    transition: all .35s ease; padding: 18px 0;
+  }
+  .nav.scrolled{
+    background: rgba(8,8,12,.7);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    padding: 10px 0;
+  }
+  .nav a.link{
+    position:relative; font-weight:600; font-size:.88rem; letter-spacing:.04em;
+    color:#cfd2d6; transition: color .25s;
+  }
+  .nav a.link:hover{ color:#fff; }
+  .nav a.link::after{
+    content:""; position:absolute; left:0; bottom:-6px; height:2px; width:0;
+    background: var(--red); transition: width .3s ease;
+    box-shadow: 0 0 10px var(--red);
+  }
+  .nav a.link:hover::after{ width:100%; }
+
+  /* mobile menu */
+  .mobile-menu{
+    position:fixed; inset:0; z-index:60;
+    background: rgba(5,5,8,.95); backdrop-filter: blur(14px);
+    transform: translateY(-100%); transition: transform .45s cubic-bezier(.7,0,.3,1);
+  }
+  .mobile-menu.open{ transform: translateY(0); }
+  .mobile-menu a{
+    font-family:'Orbitron',sans-serif; font-size:1.4rem; font-weight:700;
+    letter-spacing:.1em; color:#fff;
+  }
+
+  /* ------- Hero ------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .hero-logo{
+    filter: drop-shadow(0 0 30px rgba(255,10,43,.6)) drop-shadow(0 0 80px rgba(255,10,43,.35));
+    animation: floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) }
+    50%   { transform: translateY(-14px) }
+  }
+  .pulse-ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:1px solid rgba(255,10,43,.4);
+    animation: pulse 3.2s ease-out infinite;
+  }
+  .pulse-ring.delay{ animation-delay:1.6s; }
+  @keyframes pulse{
+    0%{ transform:scale(.6); opacity:.7 }
+    100%{ transform:scale(1.6); opacity:0 }
+  }
+
+  .scroll-indicator{
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    width:24px; height:40px; border:2px solid rgba(255,255,255,.3);
+    border-radius:14px; display:flex; justify-content:center; padding-top:6px;
+  }
+  .scroll-indicator::before{
+    content:""; width:3px; height:8px; background:var(--red); border-radius:3px;
+    animation: scrollDot 1.6s ease-in-out infinite;
+  }
+  @keyframes scrollDot{
+    0%{ transform: translateY(0); opacity:1 }
+    100%{ transform: translateY(14px); opacity:0 }
+  }
+
+  /* ------- Player Card ------- */
+  .player-card{
+    position:relative; border-radius:14px; overflow:hidden;
+    background: linear-gradient(160deg, #0e0e14 0%, #0a0a0f 100%);
+    border:1px solid rgba(255,255,255,.06);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, border-color .4s;
+  }
+  .player-card::before{
+    content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none;
+    padding:1px; background: linear-gradient(140deg, rgba(255,10,43,.0), rgba(255,10,43,.7), rgba(192,192,192,.4), rgba(255,10,43,.0));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity:0; transition: opacity .4s ease;
+  }
+  .player-card:hover{
+    transform: translateY(-6px);
+    border-color: rgba(255,10,43,.4);
+    box-shadow: 0 22px 50px -20px rgba(255,10,43,.5), 0 0 0 1px rgba(255,10,43,.15) inset;
+  }
+  .player-card:hover::before{ opacity:1; }
+
+  .player-img-wrap{
+    position:relative; aspect-ratio: 4/5; overflow:hidden;
+    background: radial-gradient(circle at 50% 0%, rgba(255,10,43,.25), transparent 60%), #0a0a10;
+  }
+  .player-img-wrap img{
+    width:100%; height:100%; object-fit:cover; object-position: center top;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .player-card:hover .player-img-wrap img{ transform: scale(1.06); }
+  .player-img-wrap::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 40%, rgba(8,8,12,.95) 100%);
+  }
+  .role-badge{
+    position:absolute; top:12px; left:12px; z-index:2;
+    background: rgba(255,10,43,.95); color:#fff;
+    font-size:.65rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    padding:5px 10px; border-radius:4px;
+    box-shadow: 0 6px 16px -4px rgba(255,10,43,.6);
+  }
+  .game-mini{
+    position:absolute; top:12px; right:12px; z-index:2;
+    width:34px; height:34px; border-radius:8px;
+    background: rgba(0,0,0,.6); backdrop-filter: blur(8px);
+    border:1px solid rgba(255,255,255,.1);
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+  }
+  .player-name{
+    font-family:'Orbitron',sans-serif; font-weight:800; font-size:1rem;
+    letter-spacing:.04em; color:#fff;
+    transition: text-shadow .35s ease, color .35s ease;
+  }
+  .player-card:hover .player-name{
+    text-shadow: 0 0 10px rgba(255,10,43,.8), 0 0 22px rgba(255,10,43,.4);
+  }
+
+  .live-btn{
+    position:relative; display:inline-flex; align-items:center; gap:6px;
+    background: linear-gradient(135deg,#ff0a2b,#b00018); color:#fff;
+    font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    padding:7px 12px; border-radius:5px; transition: all .3s;
+  }
+  .live-btn .dot{
+    width:7px; height:7px; border-radius:50%; background:#fff;
+    box-shadow: 0 0 8px #fff; animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1} 50%{opacity:.3} }
+  .live-btn:hover{ transform: translateY(-1px); box-shadow:0 8px 22px -8px rgba(255,10,43,.7); }
+
+  .profile-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background: rgba(255,255,255,.05); color:#cfd2d6;
+    font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    padding:7px 12px; border-radius:5px; border:1px solid rgba(255,255,255,.08);
+    transition: all .3s;
+  }
+  .profile-btn:hover{ color:#fff; border-color:rgba(255,10,43,.5); }
+
+  /* ------- Game section header chip ------- */
+  .game-chip{
+    display:inline-flex; align-items:center; gap:.7rem;
+    padding:.5rem .9rem; border-radius:999px;
+    background: rgba(255,10,43,.08); border:1px solid rgba(255,10,43,.25);
+    font-family:'Orbitron',sans-serif; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; font-size:.72rem; color:#ff5c75;
+  }
+
+  /* ------- Stats ------- */
+  .stat-card{
+    padding:1.8rem 1.2rem; border-radius:12px;
+    background: linear-gradient(160deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    border:1px solid rgba(255,255,255,.06); text-align:center;
+    transition: all .4s ease;
+  }
+  .stat-card:hover{
+    border-color: rgba(255,10,43,.35);
+    box-shadow: 0 0 0 1px rgba(255,10,43,.2) inset, 0 14px 30px -16px rgba(255,10,43,.4);
+  }
+  .stat-num{
+    font-family:'Orbitron',sans-serif; font-weight:800; font-size:2.4rem;
+    background: linear-gradient(180deg,#fff,#ff5c75);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* ------- Partner marquee ------- */
+  .marquee{ overflow:hidden; position:relative; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee-track{ display:flex; gap:4rem; width:max-content; animation: marquee 28s linear infinite; }
+  @keyframes marquee{
+    from{ transform: translateX(0) }
+    to  { transform: translateX(-50%) }
+  }
+  .partner{
+    display:flex; align-items:center; gap:.8rem;
+    font-family:'Orbitron',sans-serif; font-weight:700;
+    color: #8c9097; font-size:1.1rem; letter-spacing:.08em; text-transform:uppercase;
+    transition: color .3s ease;
+    white-space:nowrap;
+  }
+  .partner:hover{ color:#fff; }
+  .partner i{ color:var(--red); font-size:1.3rem; }
+
+  /* ------- Section divider ------- */
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:1.2rem;
+    opacity:.7;
+  }
+  .divider .line{ flex:1; height:1px; background: linear-gradient(90deg, transparent, rgba(255,10,43,.4), transparent); max-width: 220px; }
+  .divider img{ width:32px; opacity:.7; filter: drop-shadow(0 0 8px rgba(255,10,43,.5)); }
+
+  /* ------- Footer ------- */
+  footer{
+    position:relative; border-top:1px solid rgba(255,10,43,.25);
+    background: linear-gradient(180deg, transparent, rgba(255,10,43,.04));
+  }
+  footer::before{
+    content:""; position:absolute; top:-1px; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    box-shadow: 0 0 14px var(--red);
+  }
+  .social-icon{
+    width:42px; height:42px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    color:#cfd2d6; transition: all .35s ease;
+  }
+  .social-icon:hover{
+    background: var(--red); color:#fff; border-color: var(--red);
+    transform: translateY(-3px); box-shadow: 0 10px 24px -10px rgba(255,10,43,.7);
+  }
+
+  /* ------- Reveal animation ------- */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ------- Loading screen ------- */
+  #loader{
+    position:fixed; inset:0; z-index:200; background:#050507;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    transition: opacity .7s ease, visibility .7s;
+  }
+  #loader.hide{ opacity:0; visibility:hidden; }
+  #loader img{
+    width:120px; animation: loaderPulse 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(255,10,43,.7));
+  }
+  @keyframes loaderPulse{
+    0%,100%{ transform: scale(1); opacity:.85 }
+    50%{ transform: scale(1.05); opacity:1 }
+  }
+  .loader-bar{
+    margin-top:24px; width:180px; height:2px; background: rgba(255,255,255,.08); overflow:hidden; border-radius:2px;
+  }
+  .loader-bar span{
+    display:block; height:100%; width:40%;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    animation: loadSlide 1.4s linear infinite;
+  }
+  @keyframes loadSlide{
+    0%{ transform: translateX(-100%) }
+    100%{ transform: translateX(350%) }
+  }
+
+  /* ------- Responsive tweaks ------- */
+  @media (max-width: 768px){
+    .hero h1{ font-size: 2.6rem !important; }
+    .stat-num{ font-size: 1.8rem; }
+  }
+</style>
+<style>.player-monogram{width:100%;height:100%;display:grid;place-items:center;background:#17211f;color:#e8e4d7;font:700 2rem Inter,sans-serif;letter-spacing:.08em}</style></head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt="F4F Esports" />
+  <div class="loader-bar"><span></span></div>
+  <p class="mt-4 font-orbitron text-xs tracking-[.4em] text-white/60">LOADING ARENA</p>
+</div>
+
+<!-- BACKGROUND LAYERS -->
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" class="watermark" style="top:18%; left:-80px; width:340px;" alt="" />
+<img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" class="watermark" style="bottom:8%; right:-80px; width:380px;" alt="" />
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3">
+      <img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt="F4F" class="w-10 h-10 object-contain" style="filter: drop-shadow(0 0 10px rgba(255,10,43,.6));" />
+      <span class="font-orbitron font-extrabold text-lg tracking-widest">F4F<span class="text-[var(--red)]">.</span>ESPORTS</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-9">
+      <a class="link" href="#home">Home</a>
+      <a class="link" href="#about">About</a>
+      <a class="link" href="#teams">Teams</a>
+      <a class="link" href="#partners">Partners</a>
+      <a class="link" href="contact.html">Contact</a>
+    </div>
+
+    <a href="#teams" class="hidden md:inline-flex btn btn-primary !py-2 !px-4 text-[.72rem]">Join Us</a>
+
+    <button id="menuBtn" class="md:hidden text-2xl text-white"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobile-menu flex flex-col items-center justify-center gap-8">
+  <button id="menuClose" class="absolute top-6 right-6 text-3xl text-white"><i class="fas fa-times"></i></button>
+  <img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt="" class="w-20 mb-4" style="filter: drop-shadow(0 0 18px rgba(255,10,43,.7));"/>
+  <a href="#home" class="mm">Home</a>
+  <a href="#about" class="mm">About</a>
+  <a href="#teams" class="mm">Teams</a>
+  <a href="#partners" class="mm">Partners</a>
+  <a href="contact.html" class="mm">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center w-full pt-28 pb-20">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-[var(--red)]/30 bg-[var(--red)]/5">
+        <span class="w-2 h-2 rounded-full bg-[var(--red)] animate-pulse"></span>
+        <span class="font-orbitron text-[.65rem] tracking-[.3em] text-[var(--red-soft)]">EST · BANGLADESH</span>
+      </div>
+      <h1 class="font-orbitron font-black text-5xl md:text-7xl leading-[1.05]">
+        <span class="silver-text">DOMINATE</span><br/>
+        <span class="neon-text">EVERY ARENA</span>
+      </h1>
+      <p class="mt-6 text-white/65 text-base md:text-lg max-w-lg leading-relaxed">
+        F4F Esports is a competitive multi-title organization fielding elite rosters across Free Fire, Clash of Clans, PUBG Mobile, Brawl Stars and eFootball.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#teams" class="btn btn-primary"><i class="fas fa-bolt"></i> Meet the Roster</a>
+        <a href="#about" class="btn btn-ghost"><i class="fas fa-play"></i> Our Story</a>
+      </div>
+
+      <div class="mt-12 flex gap-8">
+        <div><div class="font-orbitron text-2xl text-white font-bold">5</div><div class="text-xs uppercase tracking-[.2em] text-white/40">Game Titles Listed</div></div>
+        <div><div class="font-orbitron text-2xl text-white font-bold">Multi</div><div class="text-xs uppercase tracking-[.2em] text-white/40">Title Roster</div></div>
+        <div><div class="font-orbitron text-2xl text-white font-bold">Team</div><div class="text-xs uppercase tracking-[.2em] text-white/40">Community</div></div>
+      </div>
+    </div>
+
+    <div class="reveal relative flex justify-center items-center">
+      <div class="relative w-[280px] h-[280px] md:w-[420px] md:h-[420px] flex items-center justify-center">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring delay"></div>
+        <img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt="F4F Logo" class="hero-logo w-full max-w-[360px]" />
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 relative">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-6">
+    <div class="md:col-span-1 reveal">
+      <span class="game-chip"><i class="fas fa-shield-halved"></i> The Organization</span>
+      <h2 class="font-orbitron text-3xl md:text-4xl mt-4 font-black silver-text section-title">Built to Compete.</h2>
+      <p class="text-white/60 mt-6 leading-relaxed">A new era of competitive gaming — disciplined practice, premium production, and a roster hungry to win every tournament we enter.</p>
+    </div>
+    <div class="md:col-span-2 grid grid-cols-2 gap-4">
+      <div class="stat-card reveal"><div class="stat-num">Five</div><div class="text-xs uppercase tracking-[.2em] text-white/50 mt-2">Game titles listed</div></div>
+      <div class="stat-card reveal"><div class="stat-num">Multi-title</div><div class="text-xs uppercase tracking-[.2em] text-white/50 mt-2">Roster direction</div></div>
+      <div class="stat-card reveal"><div class="stat-num">Compete</div><div class="text-xs uppercase tracking-[.2em] text-white/50 mt-2">Tournament focus</div></div>
+      <div class="stat-card reveal"><div class="stat-num">Together</div><div class="text-xs uppercase tracking-[.2em] text-white/50 mt-2">Shared identity</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="max-w-5xl mx-auto px-6"><div class="divider"><div class="line"></div><img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt=""/><div class="line"></div></div></div>
+
+<!-- TEAMS -->
+<section id="teams" class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <span class="game-chip"><i class="fas fa-users"></i> Our Rosters</span>
+      <h2 class="font-orbitron text-4xl md:text-5xl font-black mt-4 silver-text section-title inline-block">Squads &amp; Players</h2>
+      <p class="text-white/55 mt-6 max-w-2xl mx-auto">Five divisions. One badge. Meet the operators competing under the F4F banner.</p>
+    </div>
+
+    <!-- FREE FIRE -->
+    <div class="team-block mb-20 reveal" data-game="Free Fire" data-icon="🔥" data-color="#ff5722">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-3xl">🔥</div>
+        <div>
+          <div class="text-xs uppercase tracking-[.3em] text-white/40">Division 01</div>
+          <h3 class="font-orbitron text-2xl md:text-3xl font-black text-white">Free Fire</h3>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        <!-- cards injected -->
+      </div>
+    </div>
+
+    <!-- COC -->
+    <div class="team-block mb-20 reveal" data-game="Clash of Clans" data-icon="⚔️">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-3xl">⚔️</div>
+        <div>
+          <div class="text-xs uppercase tracking-[.3em] text-white/40">Division 02</div>
+          <h3 class="font-orbitron text-2xl md:text-3xl font-black text-white">Clash of Clans</h3>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+    </div>
+
+    <!-- PUBG -->
+    <div class="team-block mb-20 reveal" data-game="PUBG Mobile" data-icon="🎯">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-3xl">🎯</div>
+        <div>
+          <div class="text-xs uppercase tracking-[.3em] text-white/40">Division 03</div>
+          <h3 class="font-orbitron text-2xl md:text-3xl font-black text-white">PUBG Mobile</h3>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+    </div>
+
+    <!-- BRAWL STARS -->
+    <div class="team-block mb-20 reveal" data-game="Brawl Stars" data-icon="🎮">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-3xl">🎮</div>
+        <div>
+          <div class="text-xs uppercase tracking-[.3em] text-white/40">Division 04</div>
+          <h3 class="font-orbitron text-2xl md:text-3xl font-black text-white">Brawl Stars</h3>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+    </div>
+
+    <!-- EFOOTBALL -->
+    <div class="team-block reveal" data-game="eFootball" data-icon="⚽">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-3xl">⚽</div>
+        <div>
+          <div class="text-xs uppercase tracking-[.3em] text-white/40">Division 05</div>
+          <h3 class="font-orbitron text-2xl md:text-3xl font-black text-white">eFootball</h3>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners" class="py-20 border-y border-white/5 bg-black/30">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-10 reveal">
+      <span class="game-chip"><i class="fas fa-gamepad"></i> Game Partners</span>
+      <h2 class="font-orbitron text-2xl md:text-3xl font-black mt-4 silver-text">We Compete In</h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact" class="py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center reveal">
+    <img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt="" class="w-20 mx-auto mb-6" style="filter: drop-shadow(0 0 20px rgba(255,10,43,.6));"/>
+    <h2 class="font-orbitron text-3xl md:text-5xl font-black silver-text">JOIN THE MOVEMENT</h2>
+    <p class="text-white/60 mt-5 max-w-xl mx-auto">Sponsorship opportunities, partnerships, tryouts — let's build the next chapter together.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="contact.html" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Us</a>
+      <a href="#teams" class="btn btn-ghost"><i class="fas fa-trophy"></i> View Rosters</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-3">
+        <img src="/__l5e/assets-v1/6c45bce6-2139-4e61-9562-5d25cfd33d41/f4f_logo.png" alt="" class="w-12" style="filter: drop-shadow(0 0 14px rgba(255,10,43,.55));"/>
+        <span class="font-orbitron font-extrabold text-xl tracking-widest">F4F<span class="text-[var(--red)]">.</span>ESPORTS</span>
+      </div>
+      <p class="text-white/50 mt-5 max-w-md text-sm leading-relaxed">
+        Multi-title competitive esports organization. Built to dominate every arena we step into.
+      </p>
+    </div>
+    <div>
+      <h4 class="font-orbitron text-sm tracking-widest text-white mb-4">QUICK LINKS</h4>
+      <ul class="space-y-2 text-sm text-white/55">
+        <li><a href="#home" class="hover:text-[var(--red-soft)] transition">Home</a></li>
+        <li><a href="#about" class="hover:text-[var(--red-soft)] transition">About</a></li>
+        <li><a href="#teams" class="hover:text-[var(--red-soft)] transition">Teams</a></li>
+        <li><a href="#partners" class="hover:text-[var(--red-soft)] transition">Partners</a></li>
+        <li><a href="contact.html" class="hover:text-[var(--red-soft)] transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-orbitron text-sm tracking-widest text-white mb-4">DIVISIONS</h4>
+      <ul class="space-y-2 text-sm text-white/55">
+        <li>🔥 Free Fire</li>
+        <li>⚔️ Clash of Clans</li>
+        <li>🎯 PUBG Mobile</li>
+        <li>🎮 Brawl Stars</li>
+        <li>⚽ eFootball</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/5 text-center text-xs text-white/40 tracking-widest">
+    © <span id="year"></span> F4F ESPORTS · ALL RIGHTS RESERVED
+  </div>
+</footer>
+
+<script>
+  /* ============ ROSTER DATA ============ */
+  const rosters = {
+    'Free Fire': { icon:'🔥', players:[
+      {name:'Faik Mahmud', role:'All Rounder · IGL'},
+      {name:'Abdullah Al Nur', role:'Rusher'},
+      {name:'Muhayminul Islam Khan', role:'Supporter'},
+      {name:'Sakib', role:'Bomber'},
+    ]},
+    'Clash of Clans': { icon:'⚔️', players:[
+      {name:'Faik Mahmud', role:'Strategist'},
+      {name:'Muhayminul Islam Khan', role:'Co-Leader'},
+    ]},
+    'PUBG Mobile': { icon:'🎯', players:[
+      {name:'Faik Mahmud', role:'IGL'},
+      {name:'Fardin Ahmed', role:'Assaulter'},
+    ]},
+    'Brawl Stars': { icon:'🎮', players:[
+      {name:'Faik Mahmud', role:'Captain'},
+      {name:'Muhayminul Islam Khan', role:'Support'},
+    ]},
+    'eFootball': { icon:'⚽', players:[
+      {name:'Faik Mahmud', role:'Striker'},
+      {name:'Hasibul Hasan Shuad', role:'Playmaker'},
+    ]},
+  };
+
+  /* ============ BUILD PLAYER CARDS ============ */
+  function cardHTML(p, game, icon){
+    return `
+      <article class="player-card group">
+        <div class="player-img-wrap">
+          <span class="role-badge">${p.role}</span>
+          <span class="game-mini" title="${game}">${icon}</span>
+          <div class="player-monogram" aria-hidden="true">${p.name.split(/\s+/).map(part=>part[0]).join('').slice(0,2)}</div>
+        </div>
+        <div class="p-4">
+          <div class="text-[.65rem] uppercase tracking-[.25em] text-[var(--red-soft)] mb-1">${game}</div>
+          <h4 class="player-name truncate">${p.name}</h4>
+        </div>
+      </article>`;
+  }
+
+  document.querySelectorAll('.team-block').forEach(block=>{
+    const game = block.dataset.game;
+    const r = rosters[game];
+    if(!r) return;
+    const grid = block.querySelector('.grid');
+    grid.innerHTML = r.players.map(p=>cardHTML(p, game, r.icon)).join('');
+  });
+
+  /* ============ PARTNERS MARQUEE ============ */
+  const partners = [
+    {name:'Free Fire', icon:'fa-fire'},
+    {name:'Clash of Clans', icon:'fa-shield-halved'},
+    {name:'PUBG Mobile', icon:'fa-crosshairs'},
+    {name:'Brawl Stars', icon:'fa-star'},
+    {name:'eFootball', icon:'fa-futbol'},
+  ];
+  const mq = document.getElementById('marquee');
+  const items = [...partners, ...partners, ...partners].map(p=>`
+    <div class="partner"><i class="fas ${p.icon}"></i>${p.name}</div>
+  `).join('');
+  mq.innerHTML = items;
+
+  /* ============ NAV SCROLL ============ */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  /* ============ MOBILE MENU ============ */
+  const menu = document.getElementById('mobileMenu');
+  document.getElementById('menuBtn').addEventListener('click', ()=> menu.classList.add('open'));
+  document.getElementById('menuClose').addEventListener('click', ()=> menu.classList.remove('open'));
+  menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> menu.classList.remove('open')));
+
+  /* ============ REVEAL ON SCROLL ============ */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  /* ============ YEAR ============ */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ============ LOADER ============ */
+  const revealArena = () => requestAnimationFrame(() => document.getElementById('loader').classList.add('hide'));
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealArena, {once:true});
+  else revealArena();
+
+  /* ============ SUBTLE PARALLAX on hero logo ============ */
+  const heroLogo = document.querySelector('.hero-logo');
+  document.addEventListener('mousemove', (e)=>{
+    if(!heroLogo) return;
+    const x = (e.clientX / window.innerWidth - .5) * 14;
+    const y = (e.clientY / window.innerHeight - .5) * 14;
+    heroLogo.style.transform = `translate(${x}px, ${y}px)`;
+  });
+</script>
+</body>
+</html>

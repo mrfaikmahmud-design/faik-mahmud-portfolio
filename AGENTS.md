@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep routing and layouts in TanStack Start v1 file routes, with server-only work behind server functions, because this project uses Lovable's fixed TanStack web-app stack.
