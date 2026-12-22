@@ -13,8 +13,10 @@ describe("portfolio project truth", () => {
     ]);
   });
 
-  it("only advertises the bundled F4F site as an available preview", () => {
-    expect(projects.filter((project) => project.previewUrl !== null).map((project) => project.slug)).toEqual(["f4f-arena"]);
+  it("links ESDBD to its supplied live website and retains the bundled F4F preview", () => {
+    const esdbd = projects.find((project) => project.slug === "esdbd");
+    expect(esdbd?.previewUrl).toBe("https://esdbd.xyz");
+    expect(esdbd?.previewType).toBe("external");
     expect(projects.find((project) => project.slug === "f4f-arena")?.previewType).toBe("bundled");
   });
 });

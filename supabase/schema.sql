@@ -74,10 +74,10 @@ INSERT INTO public.portfolio_projects (
 ) VALUES
   ('esdbd', 'ESDBD', 'E', 'eFootball community platform', '2026',
    'A competitive eFootball community platform built around tournaments, clubs, rankings, and match operations.',
-   'The supplied portfolio describes a sports community product with tournament operations, club management, player profiles, rankings, and match workflows. Its client and API need separate deployment.',
+   'The supplied source documents a static client and separately deployed Cloudflare Worker API. Its public website is hosted at esdbd.xyz.',
    ARRAY['React', 'TypeScript', 'TanStack', 'Supabase', 'Cloudflare'], 'Separate deployment required',
-   NULL, NULL,
-   'No ESDBD source archive or hosted URL was included. The portfolio notes that its client and API deploy separately, so this page does not pretend an embedded preview is live.',
+   'https://esdbd.xyz', 'external',
+   'The supplied domain responded successfully when checked. This is an external live-site preview; embedded interactions may be limited by browser or site settings. Open it in a new tab if needed.',
    true, 1),
   ('f4f-arena', 'F4F Arena', 'F4F', 'Esports community', '2026',
    'An esports identity and community site for Fearless For The Fight.',
